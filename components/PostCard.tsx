@@ -5,24 +5,24 @@ export default function PostCard({ post }: { post: Post }) {
   const { author } = post;
 
   return (
-    <article className="rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-md">
-      {/* Header */}
-      <header className="flex items-start gap-3 p-4 pb-2">
+    <article className="flex max-h-[calc(100svh-8rem)] w-full max-w-[660px] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl">
+      {/* Header (pinned) */}
+      <header className="flex shrink-0 items-start gap-3 p-5 pb-3">
         <div
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-bold text-white"
           style={{ backgroundColor: author.color }}
           aria-hidden="true"
         >
           {author.initials}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1">
-            <h3 className="truncate text-sm font-semibold text-zinc-900">
+          <div className="flex flex-wrap items-baseline gap-x-1">
+            <h3 className="truncate text-base font-semibold text-zinc-900">
               {author.name}
             </h3>
-            <span className="text-xs text-zinc-500">· {post.time}</span>
+            <span className="text-sm text-zinc-500">· {post.time}</span>
           </div>
-          <p className="truncate text-xs text-zinc-500">{author.headline}</p>
+          <p className="truncate text-sm text-zinc-500">{author.headline}</p>
         </div>
         <button
           type="button"
@@ -33,30 +33,30 @@ export default function PostCard({ post }: { post: Post }) {
         </button>
       </header>
 
-      {/* Content */}
-      <div className="px-4 pb-2">
-        <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-800">
-          {post.content}
-        </p>
+      {/* Body (scrolls if the post is taller than the screen) */}
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="px-5 pb-3">
+          <p className="whitespace-pre-line text-[15px] leading-relaxed text-zinc-800">
+            {post.content}
+          </p>
+        </div>
+
+        {post.image && (
+          <div className="relative h-[40svh] max-h-[440px] w-full overflow-hidden bg-zinc-100">
+            <Image
+              src={post.image.src}
+              alt={post.image.alt}
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
+        )}
       </div>
 
-      {/* Image */}
-      {post.image && (
-        <div className="relative w-full bg-zinc-100">
-          <Image
-            src={post.image.src}
-            alt={post.image.alt}
-            width={post.image.width}
-            height={post.image.height}
-            className="h-auto w-full"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
-        </div>
-      )}
-
-      {/* Stats */}
-      <div className="flex items-center justify-between border-t border-black/10 px-4 py-2 text-xs text-zinc-500">
-        <span className="flex items-center gap-1">
+      {/* Stats (pinned) */}
+      <div className="flex shrink-0 items-center justify-between border-t border-black/10 px-5 py-3 text-sm text-zinc-500">
+        <span className="flex items-center gap-1.5">
           <span className="text-[#0a66c2]">👍</span>
           {formatCount(post.likes)}
         </span>
@@ -66,8 +66,8 @@ export default function PostCard({ post }: { post: Post }) {
         </span>
       </div>
 
-      {/* Actions */}
-      <div className="flex items-center justify-around border-t border-black/10 px-2 py-1.5">
+      {/* Actions (pinned) */}
+      <div className="flex shrink-0 items-center justify-around border-t border-black/10 px-2 py-2">
         <ActionButton icon={<LikeIcon />} label="Like" />
         <ActionButton icon={<CommentIcon />} label="Comment" />
         <ActionButton icon={<RepostIcon />} label="Repost" />
@@ -81,7 +81,7 @@ function ActionButton({ icon, label }: { icon: React.ReactNode; label: string })
   return (
     <button
       type="button"
-      className="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold text-zinc-600 hover:bg-zinc-100"
+      className="flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold text-zinc-600 hover:bg-zinc-100"
     >
       {icon}
       {label}
@@ -92,8 +92,8 @@ function ActionButton({ icon, label }: { icon: React.ReactNode; label: string })
 function LikeIcon() {
   return (
     <svg
-      width="18"
-      height="18"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -111,8 +111,8 @@ function LikeIcon() {
 function CommentIcon() {
   return (
     <svg
-      width="18"
-      height="18"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -129,8 +129,8 @@ function CommentIcon() {
 function RepostIcon() {
   return (
     <svg
-      width="18"
-      height="18"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -150,8 +150,8 @@ function RepostIcon() {
 function SendIcon() {
   return (
     <svg
-      width="18"
-      height="18"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
